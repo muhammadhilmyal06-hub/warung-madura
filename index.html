@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Warung Madura 24 Jam — TikTok LIVE 3D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app-viewport" class="app-viewport" data-quality="low" data-warung-state="buka">
+    <!-- Kanvas Latar Three.js Full Viewport 9:16 -->
+    <canvas id="webgl-canvas" aria-label="Adegan 3D Warung Madura 24 Jam"></canvas>
+
+    <!-- ZONA AMAN ATAS (0% - 13%): Bebas elemen interaktif untuk UI Profil & Lencana TikTok LIVE -->
+    <div class="safe-zone safe-zone--top" aria-hidden="true"></div>
+
+    <!-- ZONA HUD ATAS (13% - 33%): Panel Kaca Gelap 4 Baris -->
+    <header id="top-hud" class="top-hud" aria-label="Status Utama Warung Madura">
+      <!-- Baris 1: Judul & Pil Status Berkedip -->
+      <div class="hud-row hud-row--title">
+        <div class="warung-brand">
+          <span class="warung-brand__dot" aria-hidden="true"></span>
+          <h1 class="warung-brand__title">Warung Madura 24 Jam</h1>
+        </div>
+        <div
+          id="warung-status-pill"
+          class="status-pill status-pill--buka"
+          role="status"
+          aria-live="polite"
+        >
+          <span class="status-pill__pulse" aria-hidden="true"></span>
+          <span id="warung-status-text" class="status-pill__label">BUKA</span>
+        </div>
+      </div>
+
+      <!-- Baris 2: 5 Kartu Metrik Sejajar -->
+      <section class="hud-row hud-row--metrics" aria-label="Metrik Operasional Warung">
+        <!-- Kartu 1: JAM -->
+        <article class="metric-card metric-card--clock">
+          <span class="metric-card__label">JAM</span>
+          <strong id="metric-clock" class="metric-card__value metric-card__value--mono">07:07</strong>
+        </article>
+
+        <!-- Kartu 2: STOK -->
+        <article class="metric-card metric-card--stock">
+          <span class="metric-card__label">STOK</span>
+          <strong id="metric-stock" class="metric-card__value metric-card__value--mono">60</strong>
+        </article>
+
+        <!-- Kartu 3: KAS MBAK -->
+        <article class="metric-card metric-card--cash">
+          <span class="metric-card__label">KAS MBAK</span>
+          <strong id="metric-cash" class="metric-card__value metric-card__value--mono">Rp331.500</strong>
+        </article>
+
+        <!-- Kartu 4: LIKE + Bilah Progres Merah Muda -->
+        <article class="metric-card metric-card--like">
+          <div class="metric-card__head">
+            <span class="metric-card__label">LIKE</span>
+            <strong id="metric-like-text" class="metric-card__subvalue">174/500</strong>
+          </div>
+          <div
+            class="like-progress"
+            role="progressbar"
+            aria-label="Target Like Live"
+            aria-valuemin="0"
+            aria-valuemax="500"
+            aria-valuenow="174"
+          >
+            <div id="metric-like-bar" class="like-progress__fill" style="width: 34.8%;"></div>
+          </div>
+        </article>
+
+        <!-- Kartu 5: DILAYANI (Sorotan Kuning/Emas) -->
+        <article class="metric-card metric-card--served">
+          <span class="metric-card__label">DILAYANI</span>
+          <strong id="metric-served-user" class="metric-card__value metric-card__value--user">
+            darren.cahyadi8
+          </strong>
+        </article>
+      </section>
+
+      <!-- Baris 3: Baris Antrean (ANTRE) -->
+      <section class="hud-row hud-row--queue" aria-label="Antrean Pembeli">
+        <span class="queue-badge">ANTRE</span>
+        <div id="queue-chips-container" class="queue-list">
+          <span class="queue-chip" data-rank="1"><b>1</b> s.jun08</span>
+          <span class="queue-chip" data-rank="2"><b>2</b> nurmellyy</span>
+          <span class="queue-chip" data-rank="3"><b>3</b> havas21</span>
+          <span class="queue-chip" data-rank="4"><b>4</b> opalteens</span>
+          <span class="queue-chip" data-rank="5"><b>5</b> fansberat</span>
+        </div>
+        <span id="queue-overflow-pill" class="queue-overflow" aria-label="Sisa antrean">+3</span>
+      </section>
+
+      <!-- Baris 4: Ekonomi & Event (2 Pil Sejajar) -->
+      <section class="hud-row hud-row--economy" aria-label="Buku Utang dan Event Berikutnya">
+        <div class="economy-pill economy-pill--debt">
+          <span class="economy-pill__tag">BUKU UTANG</span>
+          <span id="debt-summary-text" class="economy-pill__value">Rp175.000 · 43 orang</span>
+        </div>
+        <div class="economy-pill economy-pill--event">
+          <span class="economy-pill__tag">BERIKUTNYA</span>
+          <span id="next-event-text" class="economy-pill__value">Truk Stok Datang! 1:10</span>
+        </div>
+      </section>
+    </header>
+
+    <!-- ZONA INTERAKSI TENGAH (34% - 69%): Adegan 3D & Overlay Melayang -->
+    <section id="interaction-stage" class="interaction-stage" aria-label="Area Interaksi Kasir dan Pelanggan">
+      <!-- Lapisan Koordinat Terproyeksi dari 3D -->
+      <div id="projected-anchors-layer" class="projected-layer">
+        <!-- Pil Nama Merah Kecokelatan Mbak Warung -->
+        <div
+          id="anchor-mbak-pill"
+          class="name-pill name-pill--mbak"
+          style="--x: 34%; --y: 26%;"
+        >
+          <span class="name-pill__role">KASIR</span>
+          <span id="mbak-name-text" class="name-pill__text">Mbak Warung</span>
+        </div>
+
+        <!-- Balon Dialog Putih Mbak Warung -->
+        <div
+          id="mbak-speech-bubble"
+          class="speech-bubble is-visible"
+          style="--x: 36%; --y: 6%;"
+          role="status"
+          aria-live="polite"
+        >
+          <p id="mbak-speech-text" class="speech-bubble__text">
+            Monggo Mas Darren, mau beli kopi sachet apa bayar kasbon dulu nih?
+          </p>
+          <span class="speech-bubble__tail" aria-hidden="true"></span>
+        </div>
+
+        <!-- Pil Nama Kuning Pelanggan Aktif -->
+        <div
+          id="anchor-customer-pill"
+          class="name-pill name-pill--customer"
+          style="--x: 70%; --y: 34%;"
+        >
+          <span class="name-pill__dot" aria-hidden="true"></span>
+          <span id="customer-name-text" class="name-pill__text">darren.cahyadi8</span>
+        </div>
+      </div>
+
+      <!-- Kartu Stempel Miring (-5deg) Hasil Transaksi -->
+      <div
+        id="transaction-stamp-card"
+        class="stamp-card stamp-card--warning is-visible"
+        role="status"
+        aria-live="assertive"
+      >
+        <div class="stamp-card__inner">
+          <span id="stamp-card-badge" class="stamp-card__eyebrow">STATUS TRANSAKSI</span>
+          <strong id="stamp-card-title" class="stamp-card__title">Pulang Dulu, Istirahat</strong>
+          <span id="stamp-card-subtext" class="stamp-card__subtext">@darren.cahyadi8 · +2 poin</span>
+        </div>
+      </div>
+
+      <!-- Bilah Progres 5 Jenjang Loyalitas -->
+      <div id="loyalty-panel" class="loyalty-panel" aria-label="Jenjang Loyalitas Pelanggan">
+        <div class="loyalty-steps" id="loyalty-steps-list">
+          <div class="loyalty-step is-completed" data-tier="0">
+            <span class="loyalty-step__bar"></span>
+            <span class="loyalty-step__label">Pembeli Baru</span>
+          </div>
+          <div class="loyalty-step is-active" data-tier="1">
+            <span class="loyalty-step__bar"></span>
+            <span class="loyalty-step__label">Pembeli</span>
+          </div>
+          <div class="loyalty-step" data-tier="2">
+            <span class="loyalty-step__bar"></span>
+            <span class="loyalty-step__label">Pelanggan</span>
+          </div>
+          <div class="loyalty-step" data-tier="3">
+            <span class="loyalty-step__bar"></span>
+            <span class="loyalty-step__label">Langganan</span>
+          </div>
+          <div class="loyalty-step" data-tier="4">
+            <span class="loyalty-step__bar"></span>
+            <span class="loyalty-step__label">Langganan Tetap</span>
+          </div>
+        </div>
+        <p id="loyalty-target-text" class="loyalty-panel__target">
+          darren.cahyadi8 · 1 utang lunas lagi menuju Pembeli
+        </p>
+      </div>
+    </section>
+
+    <!-- ZONA AMAN BAWAH (70% - 100%): Dikosongkan untuk Komentar & Kolom Gift TikTok LIVE -->
+    <div class="safe-zone safe-zone--bottom" aria-hidden="true"></div>
+
+    <!-- TOMBOL GEAR TUNGGAL (Kanan Tengah) -->
+    <button
+      id="drawer-toggle-btn"
+      type="button"
+      class="drawer-toggle-btn"
+      aria-label="Buka Pengaturan Warung"
+      aria-expanded="false"
+      aria-controls="control-drawer"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+
+    <!-- LACI KONTROL TERSEMBUNYI (Single-Tap Drawer) -->
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+    <aside
+      id="control-drawer"
+      class="control-drawer"
+      aria-label="Panel Kontrol dan Koneksi LIVE"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-header__title">Kontrol Warung LIVE</h2>
+          <p class="drawer-header__subtitle">Pengaturan Audio, Grafis &amp; WebSocket</p>
+        </div>
+        <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Tutup Panel">
+          ✕
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- 1. Audio & Kualitas Grafis -->
+        <section class="drawer-section">
+          <h3 class="drawer-section__title">Audio &amp; Performa HP</h3>
+          <button id="btn-toggle-audio" type="button" class="btn btn--primary btn--full" data-audio-enabled="false">
+            <span class="btn__icon" aria-hidden="true">🔊</span>
+            <span id="audio-btn-label">Aktifkan Audio</span>
+          </button>
+
+          <div class="quality-switch-group" role="group" aria-label="Kualitas Grafis 3D">
+            <span class="field-label">Kualitas Grafis 3D</span>
+            <div class="segmented-control">
+              <button
+                type="button"
+                id="btn-quality-low"
+                class="segmented-control__btn is-active"
+                data-quality-option="low"
+              >
+                Low (Hemat HP)
+              </button>
+              <button
+                type="button"
+                id="btn-quality-medium"
+                class="segmented-control__btn"
+                data-quality-option="medium"
+              >
+                Medium (Tajam)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Mode Koneksi WebSocket -->
+        <section class="drawer-section">
+          <div class="drawer-section__head">
+            <h3 class="drawer-section__title">Koneksi TikTok LIVE</h3>
+            <span id="ws-status-badge" class="ws-badge ws-badge--idle">Simulasi</span>
+          </div>
+
+          <form id="ws-connection-form" class="ws-form" novalidate>
+            <label class="field-label" for="ws-mode-select">Mode Koneksi WebSocket</label>
+            <select id="ws-mode-select" class="form-select">
+              <option value="simulasi" selected>Mode Simulasi Otomatis (Offline)</option>
+              <option value="tikfinity">IndoFinity / TikFinity Localhost</option>
+              <option value="custom">Custom WebSocket Server</option>
+            </select>
+
+            <label class="field-label" for="ws-url-input">Alamat WebSocket URL</label>
+            <div class="ws-input-row">
+              <input
+                id="ws-url-input"
+                type="url"
+                class="form-input"
+                value="ws://localhost:21213/"
+                placeholder="ws://localhost:21213/"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="btn-ws-connect" type="submit" class="btn btn--accent">Hubungkan</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. Simulator Komentar & Gift -->
+        <section class="drawer-section">
+          <h3 class="drawer-section__title">Simulator Komentar &amp; Gift</h3>
+          <div class="sim-grid">
+            <button type="button" class="btn btn--sim" data-sim-action="beli">
+              💬 Komentar Beli
+            </button>
+            <button type="button" class="btn btn--sim" data-sim-action="utang">
+              📒 Minta Kasbon
+            </button>
+            <button type="button" class="btn btn--sim" data-sim-action="bayar_utang">
+              💸 Lunasi Utang
+            </button>
+            <button type="button" class="btn btn--sim" data-sim-action="gift_kopi">
+              🌹 Gift Mawar (+Kas)
+            </button>
+            <button type="button" class="btn btn--sim" data-sim-action="gift_vip">
+              👑 Gift VIP Borong
+            </button>
+            <button type="button" class="btn btn--sim" data-sim-action="like_50">
+              ❤️ Kirim +50 Like
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Reset Data Lokal -->
+        <section class="drawer-section drawer-section--danger">
+          <button id="btn-reset-data" type="button" class="btn btn--danger btn--full">
+            Reset Data Lokal Warung
+          </button>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./gameLogic.js"></script>
+</body>
+</html>

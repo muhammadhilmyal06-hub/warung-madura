@@ -1,0 +1,1010 @@
+/* ==========================================================================
+   WARUNG MADURA 24 JAM — STYLE.CSS (PORTRAIT 9:16 & ZONA AMAN TIKTOK LIVE)
+   ========================================================================== */
+
+:root {
+  /* Zona Vertikal Ketat 9:16 */
+  --safe-top-h: 13dvh;
+  --hud-top-start: 13dvh;
+  --hud-top-h: 20dvh;
+  --stage-start: 34dvh;
+  --stage-h: 35dvh;
+  --safe-bottom-start: 70dvh;
+  --safe-bottom-h: 30dvh;
+
+  /* Palet Warna High-Contrast untuk Kompresi Video TikTok LIVE */
+  --bg-void: #090c12;
+  --glass-bg: rgba(12, 16, 24, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --card-bg: rgba(22, 28, 40, 0.82);
+  --card-border: rgba(255, 255, 255, 0.11);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Aksen Tematik Warung Madura */
+  --accent-emerald: #10b981;
+  --accent-emerald-glow: rgba(16, 185, 129, 0.45);
+  --accent-gold: #facc15;
+  --accent-gold-bg: rgba(250, 204, 21, 0.18);
+  --accent-gold-border: rgba(250, 204, 21, 0.55);
+  --accent-pink: #f43f5e;
+  --accent-pink-soft: #fb7185;
+  --accent-mbak: #8c3b2b;
+  --accent-mbak-border: #d97757;
+  --accent-crimson: #dc2626;
+  --accent-amber: #f59e0b;
+
+  /* Tipografi */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radius & Bayangan */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-hud: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+/* Reset & Penguncian Viewport Mobile */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+.app-viewport {
+  position: relative;
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #192234 0%, #090c12 78%);
+}
+
+/* Kanvas Latar Three.js */
+#webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  touch-action: manipulation;
+}
+
+/* ==========================================================================
+   ZONA AMAN TIKTOK LIVE (0% - 13% ATAS & 70% - 100% BAWAH)
+   ========================================================================== */
+.safe-zone {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.safe-zone--top {
+  top: 0;
+  height: var(--safe-top-h);
+}
+
+.safe-zone--bottom {
+  top: var(--safe-bottom-start);
+  height: var(--safe-bottom-h);
+}
+
+/* ==========================================================================
+   ZONA HUD ATAS (13% - 33% TINGGI LAYAR) — PANEL KACA GELAP 4 BARIS
+   ========================================================================== */
+.top-hud {
+  position: absolute;
+  top: var(--hud-top-start);
+  left: 2.5vw;
+  right: 2.5vw;
+  height: var(--hud-top-h);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55dvh;
+  padding: 0.85dvh 2.4vw;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hud);
+}
+
+.hud-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+/* Baris 1: Judul & Pil Status Berkedip */
+.hud-row--title {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.warung-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.warung-brand__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+  flex-shrink: 0;
+}
+
+.warung-brand__title {
+  font-size: clamp(0.82rem, 3.6vw, 1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.64rem, 2.7vw, 0.74rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.status-pill__pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: statusBlink 1.15s infinite ease-in-out;
+}
+
+.status-pill--buka {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.65);
+  color: #34d399;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+}
+
+.status-pill--restok {
+  background: rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.75);
+  color: #7dd3fc;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+}
+
+.status-pill--vip {
+  background: rgba(250, 204, 21, 0.24);
+  border: 1px solid rgba(250, 204, 21, 0.85);
+  color: #fde047;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+}
+
+/* Baris 2: 5 Kartu Metrik Sejajar */
+.hud-row--metrics {
+  display: grid;
+  grid-template-columns: 0.84fr 0.72fr 1.24fr 1.06fr 1.28fr;
+  gap: 1.2vw;
+  align-items: stretch;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.4dvh 1.3vw;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+
+.metric-card__label {
+  font-size: clamp(0.5rem, 2.05vw, 0.58rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.metric-card__value {
+  margin-top: 1px;
+  font-size: clamp(0.66rem, 2.85vw, 0.8rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metric-card__value--mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.metric-card--cash .metric-card__value {
+  color: #6ee7b7;
+}
+
+/* Kartu LIKE + Bilah Progres Merah Muda */
+.metric-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.metric-card__subvalue {
+  font-family: var(--font-mono);
+  font-size: clamp(0.52rem, 2.15vw, 0.62rem);
+  font-weight: 800;
+  color: #fda4af;
+  font-variant-numeric: tabular-nums;
+}
+
+.like-progress {
+  margin-top: 3px;
+  width: 100%;
+  height: 5px;
+  background: rgba(244, 63, 94, 0.2);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.like-progress__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f43f5e 0%, #fb7185 100%);
+  border-radius: var(--radius-pill);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Kartu Sorotan Kuning/Emas DILAYANI */
+.metric-card--served {
+  background: linear-gradient(145deg, rgba(250, 204, 21, 0.24), rgba(217, 119, 6, 0.2));
+  border-color: var(--accent-gold-border);
+  box-shadow: inset 0 0 10px rgba(250, 204, 21, 0.14);
+}
+
+.metric-card--served .metric-card__label {
+  color: #fde047;
+}
+
+.metric-card__value--user {
+  color: #fef08a;
+  font-size: clamp(0.62rem, 2.65vw, 0.76rem);
+}
+
+/* Baris 3: Antrean (ANTRE) */
+.hud-row--queue {
+  gap: 5px;
+  overflow: hidden;
+}
+
+.queue-badge {
+  padding: 2px 6px;
+  background: var(--accent-gold);
+  color: #181302;
+  font-size: clamp(0.56rem, 2.3vw, 0.65rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.queue-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.queue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.56rem, 2.35vw, 0.66rem);
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  max-width: 19vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queue-chip b {
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.queue-overflow {
+  padding: 2px 6px;
+  background: rgba(250, 204, 21, 0.18);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: clamp(0.56rem, 2.3vw, 0.65rem);
+  font-weight: 800;
+  color: #fde047;
+  flex-shrink: 0;
+}
+
+.queue-overflow.is-hidden {
+  display: none;
+}
+
+/* Baris 4: Ekonomi & Event (2 Pil Sejajar) */
+.hud-row--economy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5vw;
+}
+
+.economy-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0.35dvh 2vw;
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.56rem, 2.3vw, 0.66rem);
+  min-width: 0;
+}
+
+.economy-pill--debt {
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.economy-pill--event {
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.economy-pill__tag {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.economy-pill--debt .economy-pill__tag {
+  color: #fca5a5;
+}
+
+.economy-pill--event .economy-pill__tag {
+  color: #7dd3fc;
+}
+
+.economy-pill__value {
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   ZONA INTERAKSI TENGAH (34% - 69% TINGGI LAYAR) — OVERLAY 3D
+   ========================================================================== */
+.interaction-stage {
+  position: absolute;
+  top: var(--stage-start);
+  left: 0;
+  width: 100%;
+  height: var(--stage-h);
+  z-index: 8;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5dvh 3vw;
+}
+
+.projected-layer {
+  position: relative;
+  width: 100%;
+  flex: 1;
+}
+
+/* Pil Nama Terproyeksi dari Koordinat 3D */
+.name-pill {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 35%);
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.66rem, 2.8vw, 0.78rem);
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: var(--shadow-float);
+  transition: left 0.08s linear, top 0.08s linear, opacity 0.2s ease;
+}
+
+.name-pill.is-hidden {
+  opacity: 0;
+}
+
+/* Pil Merah Kecokelatan Mbak Warung */
+.name-pill--mbak {
+  background: linear-gradient(135deg, #7c2d12 0%, #9a3412 100%);
+  border: 1.5px solid #fdba74;
+  color: #fff7ed;
+}
+
+.name-pill__role {
+  padding: 1px 5px;
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 4px;
+  font-size: 0.58rem;
+  letter-spacing: 0.05em;
+  color: #fed7aa;
+}
+
+/* Pil Kuning Pelanggan Aktif */
+.name-pill--customer {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  border: 1.5px solid #fef9c3;
+  color: #1c1917;
+}
+
+.name-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #15803d;
+}
+
+/* Balon Dialog Putih Mbak Warung dengan Animasi Pop-In */
+.speech-bubble {
+  position: absolute;
+  left: var(--x, 36%);
+  top: var(--y, 6%);
+  transform: translate(-50%, -100%) scale(0.85);
+  opacity: 0;
+  max-width: min(64vw, 260px);
+  padding: 7px 11px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 14px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  transform-origin: bottom center;
+  transition: left 0.08s linear, top 0.08s linear;
+}
+
+.speech-bubble.is-visible {
+  animation: bubblePopIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.speech-bubble__text {
+  font-size: clamp(0.68rem, 2.85vw, 0.78rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.speech-bubble__tail {
+  position: absolute;
+  bottom: -7px;
+  left: 38%;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border-right: 2px solid #e2e8f0;
+  border-bottom: 2px solid #e2e8f0;
+  transform: rotate(45deg);
+}
+
+/* Kartu Stempel Miring (-5deg) untuk Hasil Transaksi */
+.stamp-card {
+  position: absolute;
+  right: 4vw;
+  top: 46%;
+  transform: rotate(-5deg) scale(0.9);
+  opacity: 0;
+  max-width: 56vw;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.stamp-card.is-visible {
+  animation: stampSlam 0.34s cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+}
+
+.stamp-card--warning {
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.94), rgba(127, 29, 29, 0.96));
+  border-color: #fca5a5;
+}
+
+.stamp-card--success {
+  background: linear-gradient(135deg, rgba(4, 120, 87, 0.94), rgba(6, 78, 59, 0.96));
+  border-color: #6ee7b7;
+}
+
+.stamp-card--vip {
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.95), rgba(120, 53, 15, 0.97));
+  border-color: #fde047;
+}
+
+.stamp-card__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.stamp-card__eyebrow {
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.stamp-card__title {
+  font-size: clamp(0.76rem, 3.2vw, 0.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.stamp-card__subtext {
+  font-size: clamp(0.6rem, 2.5vw, 0.7rem);
+  font-weight: 700;
+  color: #fef08a;
+}
+
+/* Bilah Progres 5 Jenjang Loyalitas */
+.loyalty-panel {
+  width: 100%;
+  padding: 0.6dvh 2.4vw;
+  background: rgba(11, 15, 23, 0.76);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+}
+
+.loyalty-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.loyalty-step {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.loyalty-step__bar {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(148, 163, 184, 0.25);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.loyalty-step.is-completed .loyalty-step__bar {
+  background: var(--accent-emerald);
+}
+
+.loyalty-step.is-active .loyalty-step__bar {
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+}
+
+.loyalty-step__label {
+  font-size: clamp(0.48rem, 1.95vw, 0.56rem);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loyalty-step.is-completed .loyalty-step__label {
+  color: #a7f3d0;
+}
+
+.loyalty-step.is-active .loyalty-step__label {
+  color: #fef08a;
+  font-weight: 800;
+}
+
+.loyalty-panel__target {
+  margin-top: 3px;
+  text-align: center;
+  font-size: clamp(0.6rem, 2.5vw, 0.7rem);
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   TOMBOL GEAR TUNGGAL & LACI KONTROL TERSEMBUNYI (SINGLE-TAP DRAWER)
+   ========================================================================== */
+.drawer-toggle-btn {
+  position: absolute;
+  right: 2.2vw;
+  top: 51%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: rgba(248, 250, 252, 0.88);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.drawer-toggle-btn:active {
+  transform: translateY(-50%) scale(0.92);
+  background: rgba(30, 41, 59, 0.85);
+}
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 39;
+  background: rgba(2, 6, 23, 0.62);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.control-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  width: min(86vw, 350px);
+  background: #0f172a;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: -14px 0 36px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(102%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: auto;
+}
+
+.control-drawer.is-open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.drawer-header__title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.drawer-header__subtitle {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.drawer-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(30, 41, 59, 0.8);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  touch-action: pan-y;
+}
+
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  background: rgba(30, 41, 59, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+}
+
+.drawer-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-section__title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.field-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Kontrol Segmented Kualitas Grafis */
+.quality-switch-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.segmented-control {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.segmented-control__btn {
+  padding: 7px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.segmented-control__btn.is-active {
+  background: var(--accent-emerald);
+  color: #042f2e;
+}
+
+/* Form WebSocket */
+.ws-form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-select,
+.form-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+}
+
+.form-input {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.ws-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.ws-badge {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.ws-badge--idle {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+}
+
+.ws-badge--connected {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+.ws-badge--error {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+/* Tombol Aksi & Simulator */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #022c22;
+  font-weight: 800;
+}
+
+.btn--primary[data-audio-enabled="true"] {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  color: #6ee7b7;
+}
+
+.btn--accent {
+  background: #38bdf8;
+  color: #082f49;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.btn--sim {
+  padding: 8px 6px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.drawer-section--danger {
+  background: rgba(127, 29, 29, 0.22);
+  border-color: rgba(248, 113, 113, 0.25);
+}
+
+.btn--danger {
+  background: rgba(220, 38, 38, 0.85);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   KEYFRAMES ANIMASI
+   ========================================================================== */
+@keyframes statusBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.32;
+    transform: scale(0.78);
+  }
+}
+
+@keyframes bubblePopIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -88%) scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(1.28);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-5deg) scale(1);
+  }
+}
