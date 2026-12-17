@@ -1,32 +1,22 @@
 <!DOCTYPE html>
-<html lang[span_16](start_span)[span_16](end_span)[span_18](start_span)[span_18](end_span)[span_20](start_span)[span_20](end_span)[span_22](start_span)[span_22](end_span)="id">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Warung Madura 24 Jam — Diorama Malam</title>
-  <link rel="stylesheet" href="./style.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.ne[span_24](start_span)[span_24](end_span)t/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="./style.css?v=3" />
 </head>
 <body>
   <div id="app">
     <canvas id="webgl-canvas"></canvas>
 
-    <!-- HUD MINIMALIS DI LANGIT MALAM (Aman dari bar host atas TikTok, tanpa backdrop-filter) -->
+    <!-- HUD MINIMALIS DI LANGIT MALAM -->
     <header id="top-hud">
-      <!-- 1. Banner Kuning Atas -->
       <div class="hud-banner-top">
         <h1 class="banner-title">Warung Madura 24 Jam</h1>
         <p class="banner-subtitle">ketik di komentar, dilayani Mbak Warung</p>
       </div>
 
-      <!-- 2. 4 Kartu Metrik Putih-Merah -->
       <div class="metrics-4-grid">
         <div class="metric-pill">
           <span class="m-label">Stok</span>
@@ -46,7 +36,6 @@
         </div>
       </div>
 
-      <!-- 3. Banner Kuning Info Giliran -->
       <div class="hud-banner-turn">
         <span id="hud-turn-text">Komentar masuk bergiliran, tunggu antrean ya</span>
       </div>
@@ -54,20 +43,17 @@
 
     <!-- ZONA LANGIT & PANGGUNG DIORAMA -->
     <main id="stage-overlay">
-      <!-- 4. Kartu Stempel Merah Miring di Langit Malam -->
       <div id="stamp-card" class="stamp-card stamp-red">
         <div id="stamp-title" class="stamp-title">KASBON!</div>
       </div>
 
-      <!-- Balon Dialog Ringkas Mbak Warung -->
       <div id="dialog-box" class="dialog-box">
         <span id="dialog-speaker" class="dialog-speaker">Mbak Warung</span>
         <span id="dialog-text" class="dialog-text">Duh lupa bawa duit lagi, Mbak catet di Buku Utang dulu ya!</span>
       </div>
 
-      <!-- Tag Nama Mengambang di atas Kepala 3D -->
-      <div id="tag-mbak" class="floating-tag tag-mbak">Mbak Warung</div>
-      <div id="tag-customer" class="floating-tag tag-customer">@mrz</div>
+      <div id="tag-mbak" class="floating-tag tag-mbak" style="opacity:0;">Mbak Warung</div>
+      <div id="tag-customer" class="floating-tag tag-customer" style="opacity:0;">@mrz</div>
     </main>
 
     <!-- Tombol Pengaturan Mengambang -->
@@ -84,7 +70,6 @@
       </div>
 
       <div class="drawer-body">
-        <!-- Audio & Performa -->
         <section class="drawer-section">
           <h3>Audio & Grafis Android</h3>
           <div class="btn-row">
@@ -92,7 +77,7 @@
             <button id="btn-toggle-tts" class="ctrl-btn">🗣️ Suara Mbak: OFF</button>
           </div>
           <p class="hint-text">
-            *Demi kepatuhan kebijakan TikTok LIVE mengenai suara AI otomatis, biarkan Suara Mbak OFF saat live dan gunakan suara mikrofon asli Anda. Aktifkan hanya saat uji coba luring.
+            *Saat Live TikTok publik, biarkan Suara Mbak OFF dan gunakan suara mikrofon asli Anda. Aktifkan hanya saat uji coba luring.
           </p>
           <div class="btn-row" style="margin-top: 8px;">
             <select id="select-quality" class="ctrl-input">
@@ -104,7 +89,6 @@
           </div>
         </section>
 
-        <!-- Koneksi TikTok Live -->
         <section class="drawer-section">
           <h3>Koneksi TikTok Live</h3>
           <label class="field-label">Sumber Event</label>
@@ -137,7 +121,6 @@
           </div>
         </section>
 
-        <!-- Integrasi API LLM Berlatensi Rendah -->
         <section class="drawer-section">
           <h3>Mesin AI Komentar (Opsional)</h3>
           <label class="field-label">Mode Pemroses Komentar</label>
@@ -168,7 +151,6 @@
           </div>
         </section>
 
-        <!-- Simulator 12 Jenis Komentar -->
         <section class="drawer-section">
           <h3>Simulator 12 Jenis Komentar & Gift</h3>
           <div class="sim-grid">
@@ -181,7 +163,7 @@
             <button class="sim-btn" data-sim-user="galau_malam" data-sim-chat="mbak aku capek banget baru putus cinta susah tidur">💔 Curhat Malam</button>
             <button class="sim-btn" data-sim-user="kepo_banget" data-sim-chat="mbak kenapa warung madura gak pernah tutup sih?">❓ Pertanyaan Acak</button>
             <button class="sim-btn" data-sim-user="buaya_darat" data-sim-chat="mbak warung cantik banget sih bikin aku kangen terus">💘 Gombal</button>
-            <button class="sim-btn" data-sim-user="pujangga01" data-sim-chat="ikan hiu makan tomat, mbak warung memang paling hebat cakep">🎤 Pantun</button>
+            <button class="sim-btn" data-sim-user="pujangga01" data-sim-chat="ikan hiu makan tomat, mbak warung memang hebat cakep">🎤 Pantun</button>
             <button class="sim-btn" data-sim-user="warga_baru" data-sim-chat="assalamualaikum malam mbak warung hadir absen!">👋 Sapaan</button>
             <button class="sim-btn" data-sim-user="darren.cahyadi8" data-sim-chat="beli rokok pake uang mainan monopoli">💵 Uang Mainan</button>
             <button class="sim-btn accent-pink" data-sim-like="50">❤️ +50 Like</button>
@@ -204,8 +186,32 @@
         </section>
       </div>
     </aside>
+
+    <!-- Kotak Error Darurat (Hanya tampil jika ada error di HP Android) -->
+    <div id="debug-error" style="display:none;position:fixed;bottom:14px;left:10px;right:10px;z-index:9999;background:#7f1d1d;color:#fef2f2;padding:10px;border-radius:10px;font-size:11px;font-family:monospace;white-space:pre-wrap;border:1px solid #fca5a5;"></div>
   </div>
 
-  <script type="module" src="./tiktokBridge.js"></script>
+  <script>
+    window.__bootOk = false;
+    function showDebugErr(msg) {
+      var el = document.getElementById('debug-error');
+      if (!el) return;
+      el.style.display = 'block';
+      el.textContent = (el.textContent ? el.textContent + '\n' : '') + msg;
+    }
+    window.addEventListener('error', function (e) {
+      showDebugErr('ERROR: ' + (e.message || e.error || 'Gagal memuat skrip/file'));
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      showDebugErr('PROMISE: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+    });
+    setTimeout(function () {
+      if (!window.__bootOk) {
+        showDebugErr('Skrip 3D belum berjalan. Pastikan kelima file (index.html, style.css, scene3d.js, gameLogic.js, tiktokBridge.js) sudah diunggah persis di root repo & koneksi ke unpkg.com tidak terblokir.');
+      }
+    }, 6000);
+  </script>
+
+  <script type="module" src="./tiktokBridge.js?v=3"></script>
 </body>
 </html>
