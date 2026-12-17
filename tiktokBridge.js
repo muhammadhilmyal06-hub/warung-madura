@@ -1,4 +1,4 @@
-import { WarungGameController } from './gameLogic.js';
+import { WarungGameController } from './gameLogic.js?v=3';
 
 class TikTokBridge {
   constructor(game) {
@@ -280,3 +280,4 @@ class TikTokBridge {
 
 const game = new WarungGameController();
 window.warungBridge = new TikTokBridge(game);
+window.__bootOk = true;
