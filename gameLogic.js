@@ -1,9 +1,8 @@
-import { WarungScene3D } from './scene3d.js';
+import { WarungScene3D } from './scene3d.js?v=3';
 
 const STORAGE_KEY = 'warung_madura_malam_v2';
 const MAX_QUEUE_SIZE = 25;
 
-// Referensi kuat agar SpeechSynthesisUtterance tidak dihapus Garbage Collector Chrome Android
 let activeUtteranceRef = null;
 
 export class AntreanSuara {
@@ -69,7 +68,6 @@ export class AntreanSuara {
     utt.onend = finish;
     utt.onerror = finish;
 
-    // Timer pengawas apabila Chrome Android gagal memicu event onend
     const timeoutMs = Math.max(2600, teks.length * 120 + 2200);
     const watchdog = setTimeout(() => {
       try {
@@ -221,16 +219,12 @@ export class WarungGameController {
     this.isProcessingTurn = false;
     this.idleSeconds = 0;
 
-    this._boot();
-  }
-
-  async _boot() {
-    await this.scene3d.warmup();
-    this.scene3d.start();
+    // Jalankan langsung tanpa menunggu compileAsync agar tidak macet di Android
     this.scene3d.updateClockFace(this.state.jamMinutes);
     this.scene3d.setCustomerAppearance('mrz', 'squint');
     this.scene3d.setCustomerAnimation('reject');
     this._renderHud();
+    this.scene3d.start();
     this._startClocks();
     this._startLoop();
   }
