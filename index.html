@@ -1,135 +1,90 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang[span_16](start_span)[span_16](end_span)[span_18](start_span)[span_18](end_span)[span_20](start_span)[span_20](end_span)[span_22](start_span)[span_22](end_span)="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Warung Madura 24 Jam — Live Interaktif</title>
+  <title>Warung Madura 24 Jam — Diorama Malam</title>
   <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.ne[span_24](start_span)[span_24](end_span)t/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
     }
   </script>
 </head>
 <body>
   <div id="app">
-    <!-- Kanvas 3D WebGL -->
     <canvas id="webgl-canvas"></canvas>
 
-    <!-- ZONA AMAN ATAS (0% - 13%): Dikosongkan untuk ikon profil & lencana TikTok LIVE -->
-
-    <!-- ZONA HUD UTAMA (13% - 33%) -->
+    <!-- HUD MINIMALIS DI LANGIT MALAM (Aman dari bar host atas TikTok, tanpa backdrop-filter) -->
     <header id="top-hud">
-      <!-- Baris 1: Judul & Status Buka -->
-      <div class="hud-title-row">
-        <h1 class="warung-title">Warung Madura 24 Jam</h1>
-        <div id="warung-status-pill" class="status-pill status-open">
-          <span class="dot"></span>
-          <span id="warung-status-text">BUKA</span>
+      <!-- 1. Banner Kuning Atas -->
+      <div class="hud-banner-top">
+        <h1 class="banner-title">Warung Madura 24 Jam</h1>
+        <p class="banner-subtitle">ketik di komentar, dilayani Mbak Warung</p>
+      </div>
+
+      <!-- 2. 4 Kartu Metrik Putih-Merah -->
+      <div class="metrics-4-grid">
+        <div class="metric-pill">
+          <span class="m-label">Stok</span>
+          <span id="hud-stok" class="m-val">60</span>
+        </div>
+        <div class="metric-pill">
+          <span class="m-label">Kas</span>
+          <span id="hud-kas" class="m-val">331rb</span>
+        </div>
+        <div class="metric-pill">
+          <span class="m-label">Utang</span>
+          <span id="hud-utang" class="m-val">43</span>
+        </div>
+        <div class="metric-pill">
+          <span class="m-label">Antre</span>
+          <span id="hud-antre" class="m-val">4</span>
         </div>
       </div>
 
-      <!-- Baris 2: 5 Kartu Metrik -->
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <span class="metric-label">JAM</span>
-          <span id="hud-jam" class="metric-value mono">07:07</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">STOK</span>
-          <span id="hud-stok" class="metric-value">60</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">KAS MBAK</span>
-          <span id="hud-kas" class="metric-value">Rp331.5rb</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">LIKE</span>
-          <div class="like-wrap">
-            <div class="like-bar-bg">
-              <div id="hud-like-fill" class="like-bar-fill" style="width: 34.8%"></div>
-            </div>
-            <span id="hud-like-text" class="like-num">174/500</span>
-          </div>
-        </div>
-        <div class="metric-card metric-highlight">
-          <span class="metric-label">DILAYANI</span>
-          <span id="hud-dilayani" class="metric-value truncate">darren.cahyadi8</span>
-        </div>
-      </div>
-
-      <!-- Baris 3: Baris Antrean -->
-      <div class="queue-bar">
-        <span class="queue-badge">ANTRE</span>
-        <div id="hud-queue-list" class="queue-items"></div>
-      </div>
-
-      <!-- Baris 4: Buku Utang & Event Truk Stok -->
-      <div class="economy-row">
-        <div class="eco-pill eco-debt">
-          <span class="eco-tag">BUKU UTANG</span>
-          <span id="hud-utang" class="eco-val">Rp175.000 · 43 orang</span>
-        </div>
-        <div class="eco-pill eco-next">
-          <span class="eco-tag">BERIKUTNYA</span>
-          <span id="hud-next-event" class="eco-val">Truk Stok Datang! 1:10</span>
-        </div>
+      <!-- 3. Banner Kuning Info Giliran -->
+      <div class="hud-banner-turn">
+        <span id="hud-turn-text">Komentar masuk bergiliran, tunggu antrean ya</span>
       </div>
     </header>
 
-    <!-- ZONA INTERAKSI TENGAH (Overlay 3D-ke-2D & Dialog) -->
+    <!-- ZONA LANGIT & PANGGUNG DIORAMA -->
     <main id="stage-overlay">
-      <!-- Label Nama Melayang di atas kepala karakter 3D -->
+      <!-- 4. Kartu Stempel Merah Miring di Langit Malam -->
+      <div id="stamp-card" class="stamp-card stamp-red">
+        <div id="stamp-title" class="stamp-title">KASBON!</div>
+      </div>
+
+      <!-- Balon Dialog Ringkas Mbak Warung -->
+      <div id="dialog-box" class="dialog-box">
+        <span id="dialog-speaker" class="dialog-speaker">Mbak Warung</span>
+        <span id="dialog-text" class="dialog-text">Duh lupa bawa duit lagi, Mbak catet di Buku Utang dulu ya!</span>
+      </div>
+
+      <!-- Tag Nama Mengambang di atas Kepala 3D -->
       <div id="tag-mbak" class="floating-tag tag-mbak">Mbak Warung</div>
-      <div id="tag-customer" class="floating-tag tag-customer">darren.cahyadi8</div>
-
-      <!-- Balon Dialog Mbak Warung -->
-      <div id="dialog-box" class="dialog-box hidden">
-        <div id="dialog-speaker" class="dialog-speaker">Mbak Warung</div>
-        <p id="dialog-text" class="dialog-text">Selamat datang di Warung Madura 24 Jam!</p>
-      </div>
-
-      <!-- Kartu Stempel Hasil Transaksi -->
-      <div id="stamp-card" class="stamp-card stamp-reject hidden">
-        <div id="stamp-title" class="stamp-title">Pulang Dulu, Istirahat</div>
-        <div id="stamp-sub" class="stamp-sub">@darren.cahyadi8 · +2 poin</div>
-      </div>
-
-      <!-- Bilah 5 Jenjang Loyalitas -->
-      <div id="loyalty-panel" class="loyalty-panel">
-        <div id="loyalty-steps" class="loyalty-steps">
-          <span class="l-step active" data-tier="0">Pembeli Baru</span>
-          <span class="l-sep">›</span>
-          <span class="l-step" data-tier="1">Pembeli</span>
-          <span class="l-sep">›</span>
-          <span class="l-step" data-tier="2">Pelanggan</span>
-          <span class="l-sep">›</span>
-          <span class="l-step" data-tier="3">Langganan</span>
-          <span class="l-sep">›</span>
-          <span class="l-step" data-tier="4">Langganan Tetap</span>
-        </div>
-        <div id="loyalty-target" class="loyalty-target">
-          darren.cahyadi8 · 1 utang lunas lagi menuju Pembeli
-        </div>
-      </div>
+      <div id="tag-customer" class="floating-tag tag-customer">@mrz</div>
     </main>
 
-    <!-- ZONA AMAN BAWAH (70% - 100%): Dikosongkan untuk komentar & gift TikTok LIVE -->
-
-    <!-- Tombol Pengaturan Mengambang (Single-Tap Drawer) -->
-    <button id="drawer-toggle" class="gear-btn" aria-label="Buka Pengaturan">⚙️</button>
+    <!-- Tombol Pengaturan Mengambang -->
+    <button id="drawer-toggle" class="gear-btn" aria-label="Pengaturan">⚙️</button>
 
     <!-- Laci Kontrol Tersembunyi -->
     <aside id="control-drawer" class="drawer hidden">
       <div class="drawer-header">
-        <h2>Kontrol Warung & Live</h2>
+        <div>
+          <h2>Kontrol Warung Malam</h2>
+          <div id="drawer-stats-line" class="drawer-substats">Jam 23:45 · Buku Utang Rp175.000 · Truk 1:10</div>
+        </div>
         <button id="drawer-close" class="close-btn">✕</button>
       </div>
 
       <div class="drawer-body">
-        <!-- Bagian Audio & Performa -->
+        <!-- Audio & Performa -->
         <section class="drawer-section">
           <h3>Audio & Grafis Android</h3>
           <div class="btn-row">
@@ -137,23 +92,24 @@
             <button id="btn-toggle-tts" class="ctrl-btn">🗣️ Suara Mbak: OFF</button>
           </div>
           <p class="hint-text">
-            *Suara Mbak (TTS) memakai antrean tunggu selesai bicara agar tidak bertumpuk. Saat Live TikTok, disarankan OFF dan pakai suara mikrofon asli Anda.
+            *Demi kepatuhan kebijakan TikTok LIVE mengenai suara AI otomatis, biarkan Suara Mbak OFF saat live dan gunakan suara mikrofon asli Anda. Aktifkan hanya saat uji coba luring.
           </p>
           <div class="btn-row" style="margin-top: 8px;">
             <select id="select-quality" class="ctrl-input">
-              <option value="low" selected>Grafis: Low (HP Live)</option>
-              <option value="medium">Grafis: Medium</option>
+              <option value="low" selected>Grafis: Low 30fps (HP Live)</option>
+              <option value="medium">Grafis: Medium 30fps</option>
+              <option value="high">Grafis: High 60fps</option>
             </select>
             <button id="btn-fullscreen" class="ctrl-btn">⛶ Fullscreen</button>
           </div>
         </section>
 
-        <!-- Bagian Koneksi Live TikTok -->
+        <!-- Koneksi TikTok Live -->
         <section class="drawer-section">
           <h3>Koneksi TikTok Live</h3>
-          <label class="field-label">Mode Sumber Event</label>
+          <label class="field-label">Sumber Event</label>
           <select id="select-source" class="ctrl-input">
-            <option value="SIMULATOR" selected>SIMULATOR (Uji Coba Offline)</option>
+            <option value="SIMULATOR" selected>SIMULATOR (Offline / Uji Coba)</option>
             <option value="EULERSTREAM_WS">EulerStream Cloud WebSocket</option>
             <option value="TIKTOOL_WS">TikTool Cloud WebSocket</option>
             <option value="CUSTOM_RELAY_WS">Custom WebSocket Relay</option>
@@ -164,13 +120,13 @@
             <input id="input-username" type="text" class="ctrl-input" placeholder="contoh: warungmadura061" />
 
             <div id="field-apikey">
-              <label class="field-label">API Key / JWT Key</label>
-              <input id="input-apikey" type="password" class="ctrl-input" placeholder="Tempel apiKey atau jwtKey" />
+              <label class="field-label">API Key / JWT Key (atau URL Worker /jwt)</label>
+              <input id="input-apikey" type="password" class="ctrl-input" placeholder="Tempel apiKey, jwtKey, atau https://worker.../jwt" />
             </div>
 
             <div id="field-ws-url" class="hidden">
-              <label class="field-label">URL WebSocket</label>
-              <input id="input-custom-ws" type="text" class="ctrl-input" placeholder="ws://localhost:8080" />
+              <label class="field-label">URL WebSocket Relay</label>
+              <input id="input-custom-ws" type="text" class="ctrl-input" placeholder="wss://..." />
             </div>
 
             <div class="btn-row" style="margin-top: 8px;">
@@ -181,32 +137,68 @@
           </div>
         </section>
 
-        <!-- Bagian Simulator Interaksi -->
+        <!-- Integrasi API LLM Berlatensi Rendah -->
         <section class="drawer-section">
-          <h3>Simulator Komentar & Gift</h3>
+          <h3>Mesin AI Komentar (Opsional)</h3>
+          <label class="field-label">Mode Pemroses Komentar</label>
+          <select id="select-llm-mode" class="ctrl-input">
+            <option value="LOCAL" selected>Lokal Adaptif (Instan 0ms, Tanpa API)</option>
+            <option value="PROXY">Hybrid: Lokal + Cloudflare Proxy (Aman)</option>
+            <option value="BYOK">Hybrid: Lokal + BYOK Direct (Uji Pribadi)</option>
+          </select>
+
+          <div id="llm-config-fields" class="hidden">
+            <label class="field-label">Provider LLM Cepat</label>
+            <select id="select-llm-provider" class="ctrl-input">
+              <option value="groq">Groq (openai/gpt-oss-20b)</option>
+              <option value="cerebras">Cerebras (gpt-oss-120b)</option>
+              <option value="gemini">Google Gemini (gemini-3.1-flash-lite)</option>
+            </select>
+
+            <div id="llm-proxy-field" class="hidden">
+              <label class="field-label">URL Endpoint Proxy Cloudflare Worker</label>
+              <input id="input-llm-proxy" type="text" class="ctrl-input" placeholder="https://warung-proxy.akun.workers.dev/chat" />
+            </div>
+
+            <div id="llm-byok-field" class="hidden">
+              <label class="field-label">API Key LLM (Hanya di memori sesi)</label>
+              <input id="input-llm-key" type="password" class="ctrl-input" placeholder="gsk_... / csk-... / AIza..." />
+            </div>
+            <div id="llm-status-text" class="status-log">AI Siap: Timeout 1.8s + Fallback Lokal</div>
+          </div>
+        </section>
+
+        <!-- Simulator 12 Jenis Komentar -->
+        <section class="drawer-section">
+          <h3>Simulator 12 Jenis Komentar & Gift</h3>
           <div class="sim-grid">
-            <button class="sim-btn" data-sim-user="mrz" data-sim-chat="kak beli kopi tapi lupa bawa uang">☕ Kopi Lupa Uang</button>
-            <button class="sim-btn" data-sim-user="fajarhengker1945" data-sim-chat="mau beli Ayam pangganng khas ngawi">🍗 Ayam Ngawi</button>
-            <button class="sim-btn" data-sim-user="s.jun08" data-sim-chat="aku mau beli susu dan mie bayar pake qris ya ka">📱 Susu & Mie QRIS</button>
-            <button class="sim-btn" data-sim-user="darren.cahyadi8" data-sim-chat="beli mie pake uang mainan">💵 Uang Mainan</button>
-            <button class="sim-btn" data-sim-user="darren.cahyadi8" data-sim-chat="bayar utang mbak">✅ Bayar Utang</button>
-            <button class="sim-btn" data-sim-user="nurmellyy" data-sim-chat="beli gas elpiji sama galon 1">⛽ Beli Gas & Galon</button>
+            <button class="sim-btn" data-sim-user="budi_kopi" data-sim-chat="beli kopi 2 sama mie goreng">☕ Belanja Wajar</button>
+            <button class="sim-btn" data-sim-user="fajar_ngawi" data-sim-chat="mau beli ayam pangganng khas ngawi 1">🍗 Belanja Absurd</button>
+            <button class="sim-btn" data-sim-user="siti_hemat" data-sim-chat="beli minyak goreng tapi boleh kurang goceng gak mbak?">🤝 Tawar-Menawar</button>
+            <button class="sim-btn" data-sim-user="mrz" data-sim-chat="kak beli kopi tapi lupa bawa uang boleh kasbon?">📝 Kasbon / Lupa Uang</button>
+            <button class="sim-btn" data-sim-user="mrz" data-sim-chat="mbak mau bayar utang kemarin lunas">✅ Bayar Utang</button>
+            <button class="sim-btn" data-sim-user="s.jun08" data-sim-chat="beli susu dan mie bayar pake qris ya">📱 Bayar QRIS</button>
+            <button class="sim-btn" data-sim-user="galau_malam" data-sim-chat="mbak aku capek banget baru putus cinta susah tidur">💔 Curhat Malam</button>
+            <button class="sim-btn" data-sim-user="kepo_banget" data-sim-chat="mbak kenapa warung madura gak pernah tutup sih?">❓ Pertanyaan Acak</button>
+            <button class="sim-btn" data-sim-user="buaya_darat" data-sim-chat="mbak warung cantik banget sih bikin aku kangen terus">💘 Gombal</button>
+            <button class="sim-btn" data-sim-user="pujangga01" data-sim-chat="ikan hiu makan tomat, mbak warung memang paling hebat cakep">🎤 Pantun</button>
+            <button class="sim-btn" data-sim-user="warga_baru" data-sim-chat="assalamualaikum malam mbak warung hadir absen!">👋 Sapaan</button>
+            <button class="sim-btn" data-sim-user="darren.cahyadi8" data-sim-chat="beli rokok pake uang mainan monopoli">💵 Uang Mainan</button>
             <button class="sim-btn accent-pink" data-sim-like="50">❤️ +50 Like</button>
             <button class="sim-btn accent-gold" data-sim-gift="Mawar" data-sim-coins="1">🌹 Gift 1 Koin</button>
-            <button class="sim-btn accent-gold" data-sim-gift="Topi Sultan" data-sim-coins="30">🎩 Gift 30 Koin</button>
+            <button class="sim-btn accent-gold" data-sim-gift="Topi Sultan" data-sim-coins="35">🎩 Gift 35 Koin</button>
             <button class="sim-btn accent-gold" data-sim-gift="Singa VIP" data-sim-coins="500">🦁 Gift 500 Koin</button>
           </div>
 
           <div class="custom-sim-box">
-            <input id="sim-user" type="text" class="ctrl-input" placeholder="Username (misal: budi_kediri)" />
+            <input id="sim-user" type="text" class="ctrl-input" placeholder="Username (misal: penonton_kediri)" />
             <div class="btn-row">
-              <input id="sim-msg" type="text" class="ctrl-input" placeholder="Ketik komentar simulasi..." />
+              <input id="sim-msg" type="text" class="ctrl-input" placeholder="Ketik komentar bebas apa saja..." />
               <button id="btn-sim-send" class="ctrl-btn primary">Kirim</button>
             </div>
           </div>
         </section>
 
-        <!-- Reset Data -->
         <section class="drawer-section">
           <button id="btn-reset-data" class="ctrl-btn danger full-width">🗑️ Reset Kas, Stok & Buku Utang</button>
         </section>
